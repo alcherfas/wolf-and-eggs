@@ -1,4 +1,4 @@
-// Break slot shown between games (when the player taps PLAY AGAIN).
+// Break slot shown at every game over, when the Game Over panel appears.
 // Today it shows a "house ad": how to install Wolf & Eggs on this device.
 // Later, an ad network's interstitial can be called here first, falling back to
 // the house ad when no ad is available.
@@ -15,7 +15,6 @@
   const installed = () =>
     matchMedia('(display-mode: standalone)').matches || navigator.standalone === true;
   const store = (k, v) => { try { v === undefined ? 0 : localStorage.setItem(k, v); return localStorage.getItem(k); } catch { return null; } };
-  const sessionShown = (set) => { try { if (set) sessionStorage.setItem(KEY, '1'); return sessionStorage.getItem(KEY) === '1'; } catch { return false; } };
 
   addEventListener('beforeinstallprompt', (e) => { e.preventDefault(); installEvent = e; });
   addEventListener('appinstalled', () => { store(KEY, 'installed'); close(); });
@@ -85,13 +84,12 @@
 
   // Shows the house ad if it applies; returns false when nothing was shown.
   function houseAd() {
-    if (installed() || sessionShown()) return false;
+    if (installed()) return false;
     const pref = store(KEY);
     if (pref === 'never' || pref === 'installed') return false;
     const s = steps();
     if (!s) return false;
     render(s);
-    sessionShown(true);
     el.hidden = false;
     el.querySelector('.primary').focus();
     return true;

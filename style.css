@@ -24,7 +24,7 @@ footer{grid-row:4}
 #start{padding:8px 34px}}
 #promo{position:fixed;inset:0;z-index:10;display:grid;place-items:center;padding:calc(env(safe-area-inset-top) + 16px) 16px calc(env(safe-area-inset-bottom) + 16px);background:rgba(37,46,40,.42);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);animation:fade .2s ease-out}
 #promo[hidden]{display:none}
-#promo .card{position:relative;width:min(100%,380px);max-height:100%;overflow:auto;background:#f4f6f0;border-radius:24px;padding:26px 22px 14px;text-align:center;box-shadow:0 20px 50px rgba(27,34,29,.3);animation:pop .22s ease-out;-webkit-user-select:text;user-select:text}
+#promo .card{position:relative;width:min(100%,380px);max-height:100%;overflow:auto;background:#f4f6f0;border-radius:24px;padding:26px 22px 22px;text-align:center;box-shadow:0 20px 50px rgba(27,34,29,.3);animation:pop .22s ease-out;-webkit-user-select:text;user-select:text}
 #promo img{border-radius:18px;box-shadow:0 6px 16px rgba(27,34,29,.2)}
 #promo h2{margin:14px 0 6px;font-size:20px;font-weight:800;letter-spacing:.01em}
 #promo .sub{margin:0 0 14px;font-size:14px;font-weight:500;opacity:.75;line-height:1.4}
@@ -39,8 +39,8 @@ footer{grid-row:4}
 #promo .row button{flex:1;padding:13px 16px;border-radius:999px;font-size:16px;letter-spacing:.04em}
 #promo .primary{background:linear-gradient(180deg,#8ea585,#738a6b);box-shadow:0 4px 0 #56684f,0 8px 16px rgba(86,104,79,.22)}
 #promo .ghost{background:#e3e8dc;color:#2e3830;box-shadow:0 4px 0 #c6cfbc}
-#promo .never,#promo .x{background:none;box-shadow:none;color:#2e3830;opacity:.6;font-size:13px;font-weight:600}
-#promo .never{margin-top:10px}
+#promo .x{background:none;box-shadow:none;color:#2e3830;opacity:.6;font-size:13px;font-weight:600}
+
 #promo .x{position:absolute;top:8px;right:8px;width:36px;height:36px;padding:0;font-size:16px}
 #promo button:active{transform:translateY(2px)}
 @keyframes fade{from{opacity:0}}@keyframes pop{from{transform:scale(.94);opacity:0}}

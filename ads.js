@@ -61,11 +61,9 @@
         ${s.native ? '<button class="primary install">Install</button><button class="ghost later">Not now</button>'
                    : '<button class="primary later">Got it</button>'}
       </div>
-      <button class=never>Don’t show this again</button>
     </div>`;
     el.querySelector('.x').onclick = close;
     el.querySelector('.later').onclick = close;
-    el.querySelector('.never').onclick = () => { store(KEY, 'never'); close(); };
     const btn = el.querySelector('.install');
     if (btn) btn.onclick = async () => {
       const e = installEvent; installEvent = null;
@@ -85,8 +83,6 @@
   // Shows the house ad if it applies; returns false when nothing was shown.
   function houseAd() {
     if (installed()) return false;
-    const pref = store(KEY);
-    if (pref === 'never' || pref === 'installed') return false;
     const s = steps();
     if (!s) return false;
     render(s);

@@ -1,5 +1,5 @@
 // Bump VERSION on every release: installed apps notice the change and reload themselves.
-const VERSION = 'wolf-eggs-v14';
+const VERSION = 'wolf-eggs-v15';
 const ASSETS = ['./', './index.html', './style.css', './game.js', './ads.js', './manifest.json',
   './icon-192.png', './icon-512.png', './icon-maskable-512.png', './apple-touch-icon.png'];
 
